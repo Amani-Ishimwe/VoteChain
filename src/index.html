@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Decentralized Voting System</title>
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <!-- FontAwesome Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
+  <!-- Custom Stylesheet -->
+  <link rel="stylesheet" href="/src/style.css" />
+  <!-- Web3.js library -->
+  <script src="https://cdn.jsdelivr.net/npm/web3@1.10.0/dist/web3.min.js"></script>
+</head>
+<body>
+  <!-- Background glow blobs -->
+  <div class="glow-bg">
+    <div class="blob blob-1"></div>
+    <div class="blob blob-2"></div>
+  </div>
+
+  <header class="navbar">
+    <div class="logo">
+      <i class="fa-solid fa-square-poll-vertical logo-icon"></i>
+      <span>VOTE<span class="logo-highlight">CHAIN</span></span>
+    </div>
+    <div class="wallet-section">
+      <span class="status-indicator disconnected" id="statusIndicator"></span>
+      <p id="account" class="account-text">Not connected</p>
+      <button class="btn btn-primary" id="connectButton" onclick="connectMetaMask()">
+        <i class="fa-solid fa-wallet"></i> Connect Wallet
+      </button>
+    </div>
+  </header>
+
+  <main class="main-container">
+    <section class="hero-section">
+      <h1 class="hero-title">Decentralized Voting Application</h1>
+      <p class="hero-subtitle">Secured by Ethereum Smart Contracts. Cast your vote tamper-proof, transparent, and in real time.</p>
+    </section>
+
+    <div class="dashboard-grid">
+      <!-- Candidates List Card -->
+      <div class="card candidates-card">
+        <div class="card-header">
+          <h2 class="card-title"><i class="fa-solid fa-users"></i> Registered Candidates</h2>
+          <span class="badge" id="totalCandidatesBadge">0 Candidates</span>
+        </div>
+        <div class="card-body">
+          <ul id="candidates" class="candidates-list">
+            <!-- Dynamically populated -->
+            <div class="loading-state">
+              <i class="fa-solid fa-spinner fa-spin"></i>
+              <p>Please connect your MetaMask wallet to load candidates.</p>
+            </div>
+          </ul>
+        </div>
+      </div>
+
+      <!-- Actions Card (Add Candidate) -->
+      <div class="card action-card">
+        <div class="card-header">
+          <h2 class="card-title"><i class="fa-solid fa-user-plus"></i> Register Candidate</h2>
+        </div>
+        <div class="card-body">
+          <p class="card-desc">As part of the decentralized election process, you can register new candidates to the voting pool.</p>
+          <div class="form-group">
+            <label for="candidateInput" class="form-label">Candidate Name</label>
+            <div class="input-wrapper">
+              <i class="fa-solid fa-user input-icon"></i>
+              <input type="text" placeholder="Enter Candidate Name" id="candidateInput" class="form-input" autocomplete="off" />
+            </div>
+          </div>
+          <button class="btn btn-secondary btn-full" id="addButton" onclick="addCandidate()">
+            <i class="fa-solid fa-plus"></i> Add Candidate
+          </button>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <footer class="footer">
+    <p>Powered by Ethereum & Solidity. Smart Contract Voting DApp.</p>
+  </footer>
+
+  <!-- Toast Container for Notifications -->
+  <div id="toastContainer" class="toast-container"></div>
+
+  <!-- App JavaScript -->
+  <script src="/src/app.js"></script>
+</body>
+</html>

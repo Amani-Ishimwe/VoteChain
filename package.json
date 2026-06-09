@@ -1,0 +1,14 @@
+{
+  "name": "voting-dapp",
+  "version": "1.0.0",
+  "description": "A premium web3 voting decentralized application",
+  "main": "server.js",
+  "scripts": {
+    "compile": "truffle compile",
+    "migrate": "truffle migrate --network development",
+    "dev": "node server.js"
+  },
+  "dependencies": {
+    "express": "^4.19.2"
+  }
+}

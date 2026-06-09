@@ -1,0 +1,5 @@
+# Migrations folder-specific ignore rules
+# (See the main .gitignore at the root of the project for global rules)
+
+.DS_Store
+Thumbs.db
